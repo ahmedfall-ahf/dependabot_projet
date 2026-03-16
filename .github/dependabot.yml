@@ -1,0 +1,43 @@
+version: 2
+
+updates:
+
+  # Python dependencies
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "daily"
+      time: "08:00"
+      timezone: "Europe/Paris"
+
+    open-pull-requests-limit: 10
+
+    target-branch: "main"
+
+    commit-message:
+      prefix: "dependabot"
+      include: "scope"
+
+    labels:
+      - "dependencies"
+      - "security"
+
+    allow:
+      - dependency-type: "all"
+
+    ignore:
+      - dependency-name: "flask"
+        versions: ["2.x"]
+
+    versioning-strategy: increase
+
+    rebase-strategy: auto
+
+    reviewers:
+      - "project-maintainer"
+
+    assignees:
+      - "project-maintainer"
+
+    pull-request-branch-name:
+      separator: "-"
